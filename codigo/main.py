@@ -1,53 +1,83 @@
 # Proyecto: Piedra, Papel o Tijera
 
-# Importamos random para generar la eleccion de la computadora
 import random
 
 # Funcion principal del programa
 def main():
 
-    print("==============================")
-    print("    PIEDRA, PAPEL O TIJERA")
-    print("==============================")
+    # Contadores de resultados
+    victorias = 0
+    derrotas = 0
+    empates = 0
 
-    # Mostramos las opciones disponibles
-    print("1. Piedra")
-    print("2. Papel")
-    print("3. Tijera")
-
-    # Solicitamos la eleccion del jugador
-    jugador = input("\nSelecciona una opcion: ").lower()
-
-    # Opciones de la computadora
+    # Opciones del juego
     opciones = ["piedra", "papel", "tijera"]
 
-    # La computadora selecciona una opcion aleatoria
-    computadora = random.choice(opciones)
+    # Ciclo para repetir las partidas
+    while True:
 
-    # Mostramos las elecciones
-    print("\nTu eleccion:", jugador)
-    print("Eleccion de la computadora:", computadora)
+        print("\n ")
+        print("    PIEDRA, PAPEL O TIJERA")
+        print(" ")
 
-    # Comparamos las elecciones para determinar el resultado
-    if jugador == computadora:
-        print("\nResultado: ¡Empate!")
+        print("1. Piedra")
+        print("2. Papel")
+        print("3. Tijera")
 
-    elif jugador == "piedra" and computadora == "tijera":
-        print("\nResultado: ¡Ganaste!")
+        # Pedir la opcion al jugador
+        eleccion = input("\nSelecciona una opcion (1-3): ")
 
-    elif jugador == "papel" and computadora == "piedra":
-        print("\nResultado: ¡Ganaste!")
+        # Validar la opcion ingresada
+        if eleccion not in ["1", "2", "3"]:
+            print("Opcion no valida. Intenta nuevamente.")
+            continue
 
-    elif jugador == "tijera" and computadora == "papel":
-        print("\nResultado: ¡Ganaste!")
+        # Convertir el numero en una opcion
+        jugador = opciones[int(eleccion) - 1]
 
-    elif jugador in opciones:
-        print("\nResultado: Perdiste.")
+        # La computadora elige aleatoriamente
+        computadora = random.choice(opciones)
 
-    else:
-        print("\nOpcion no valida. Intenta nuevamente.")
+        print("\nTu eleccion:", jugador)
+        print("Eleccion de la computadora:", computadora)
+
+        # Comprobar quien gana
+        if jugador == computadora:
+            print("Resultado: ¡Empate!")
+            empates += 1
+
+        elif (jugador == "piedra" and computadora == "tijera") or \
+             (jugador == "papel" and computadora == "piedra") or \
+             (jugador == "tijera" and computadora == "papel"):
+            print("Resultado: ¡Ganaste!")
+            victorias += 1
+
+        else:
+            print("Resultado: Perdiste.")
+            derrotas += 1
+
+        # Mostrar el marcador actualizado
+        print("\n----- MARCADOR -----")
+        print("Victorias:", victorias)
+        print("Derrotas:", derrotas)
+        print("Empates:", empates)
+
+        # Preguntar si desea jugar otra vez
+        continuar = input("\n¿Deseas jugar otra vez? (si/no): ").lower()
+
+        if continuar != "si":
+            break
+
+    # Mostrar resultados finales
+    print("\n ")
+    print(" RESULTADOS FINALES")
+    print(" ")
+    print("Victorias:", victorias)
+    print("Derrotas:", derrotas)
+    print("Empates:", empates)
+    print("\nGracias por jugar. ¡Hasta pronto!")
 
 
-# Ejecutamos el programa
+# Ejecutar el programa
 if __name__ == "__main__":
     main()
